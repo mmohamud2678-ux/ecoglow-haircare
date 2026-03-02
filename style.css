@@ -1,0 +1,386 @@
+/* CSS Design for EcoGlow Haircare */
+
+:root {
+    --dark-green: #0a3d1d;
+    --accent-green: #2e7d32;
+    --light-green: #e8f5e9;
+    --highlight-green: #c8e6c9;
+    --white: #ffffff;
+    --soft-grey: rgba(245, 245, 245, 0.8);
+    --text-color: #1a1a1a;
+    --footer-bg: #0a3d1d;
+    --glass-bg: rgba(255, 255, 255, 0.8);
+    --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Outfit:wght@300;600;700&display=swap');
+
+body {
+    font-family: 'Inter', Arial, Helvetica, sans-serif;
+    line-height: 1.8;
+    color: var(--text-color);
+    background-color: #f0f2f0;
+    /* Subtle mint-tinted grey for better contrast */
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.tagline {
+    font-family: 'Outfit', Arial, Helvetica, sans-serif;
+}
+
+/* Layout */
+#header {
+    background-color: var(--white);
+    padding: 3rem 1rem;
+    text-align: center;
+    border-bottom: 5px solid var(--dark-green);
+}
+
+#header h1 {
+    font-size: 3rem;
+    color: var(--dark-green);
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+}
+
+#header p.tagline {
+    font-size: 1.2rem;
+    color: var(--dark-green);
+    font-style: italic;
+    font-weight: 300;
+}
+
+#nav {
+    background-color: var(--glass-bg);
+    padding: 1.2rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    transition: var(--transition);
+}
+
+#nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+}
+
+#nav ul li a {
+    text-decoration: none;
+    color: var(--dark-green);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    transition: var(--transition);
+    position: relative;
+    padding: 0.5rem 0;
+}
+
+#nav ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--accent-green);
+    transition: var(--transition);
+}
+
+#nav ul li a:hover::after {
+    width: 100%;
+}
+
+#content {
+    max-width: 1100px;
+    margin: 3rem auto;
+    padding: 0 1.5rem;
+}
+
+.section {
+    margin-bottom: 4rem;
+    padding: 3.5rem;
+    background: var(--white);
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(10, 61, 29, 0.05);
+    border: 1px solid rgba(10, 61, 29, 0.08);
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* Typography */
+h1,
+h2,
+h3 {
+    color: var(--dark-green);
+    margin-bottom: 1.2rem;
+    font-weight: 700;
+}
+
+h2 {
+    font-size: 2rem;
+    border-left: 4px solid var(--dark-green);
+    padding-left: 1rem;
+}
+
+p {
+    margin-bottom: 1.2rem;
+    font-weight: 400;
+}
+
+/* Images */
+.hero-image {
+    width: 100%;
+    max-height: 500px;
+    object-fit: cover;
+    border-radius: 20px;
+    margin-bottom: 3rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    animation: fadeIn 1.2s ease-in;
+}
+
+.content-image {
+    float: right;
+    width: 380px;
+    margin: 0 0 2rem 3rem;
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+    border: 5px solid var(--white);
+    transition: var(--transition);
+}
+
+.content-image:hover {
+    transform: scale(1.02) translateY(-5px);
+}
+
+.clearfix::after {
+    content: "";
+    clear: both;
+    display: table;
+}
+
+/* Buttons */
+.cta-button {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--dark-green) 0%, var(--accent-green) 50%, var(--dark-green) 100%);
+    background-size: 200% auto;
+    color: var(--white);
+    padding: 1.2rem 2.5rem;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    box-shadow: 0 10px 20px rgba(10, 61, 29, 0.2);
+    transition: var(--transition);
+}
+
+.cta-button:hover {
+    background-position: right center;
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(10, 61, 29, 0.3);
+}
+
+/* Lists */
+ul.eco-list {
+    list-style-type: none;
+    margin-bottom: 1rem;
+}
+
+ul.eco-list li::before {
+    content: "🌿";
+    margin-right: 10px;
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 2.5rem 0;
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+table th,
+table td {
+    padding: 1.2rem;
+    text-align: left;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+table th {
+    background-color: var(--dark-green);
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+table tr:last-child td {
+    border-bottom: none;
+}
+
+table tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+/* Form */
+.contact-form {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 800px;
+    margin: 2rem auto 0 auto;
+}
+
+.form-group {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: var(--dark-green);
+    text-align: right;
+    font-size: 1rem;
+}
+
+.form-group input,
+.form-group textarea {
+    padding: 1.2rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    font-family: inherit;
+    background-color: #fff;
+    transition: var(--transition);
+    width: 100%;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent-green);
+    box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.1);
+}
+
+.submit-btn {
+    background: var(--dark-green);
+    color: white;
+    padding: 1.2rem 3rem;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    justify-self: center;
+    margin-top: 1rem;
+}
+
+.submit-btn:hover {
+    background: var(--accent-green);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(10, 61, 29, 0.2);
+}
+
+/* Footer */
+#footer {
+    background: linear-gradient(to bottom, #0a3d1d, #052210);
+    color: white;
+    text-align: center;
+    padding: 4rem 1.5rem;
+    margin-top: 5rem;
+    border-top: 5px solid var(--accent-green);
+}
+
+#footer p {
+    margin-bottom: 0.5rem;
+}
+
+#footer a {
+    color: var(--highlight-green);
+    text-decoration: none;
+    font-weight: 500;
+    border-bottom: 1px dotted var(--highlight-green);
+    transition: var(--transition);
+}
+
+#footer a:hover {
+    color: white;
+    border-bottom-style: solid;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .content-image {
+        float: none;
+        width: 100%;
+        margin: 0 0 2rem 0;
+    }
+
+    #nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .form-group {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group label {
+        text-align: left;
+        padding-right: 0;
+        margin-bottom: 0.2rem;
+    }
+}
+
+.centered {
+    text-align: center;
+}
+
+.spacing-top {
+    margin-top: 2rem;
+}
+
+.thankyou-section {
+    text-align: center;
+    padding: 5rem 2rem;
+}
